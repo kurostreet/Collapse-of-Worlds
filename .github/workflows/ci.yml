@@ -1,0 +1,28 @@
+name: Component tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check Python and JavaScript syntax
+        run: |
+          python3 -m compileall -q components tools
+          node --check components/community/site/legal.js
+      - name: Test server maintenance
+        run: python3 -B -m unittest discover -s components/maintenance -p 'test_*.py'
+      - name: Test match completion
+        run: python3 -B -m unittest discover -s components/match-end -p 'test_*.py'

@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  --text: #eef4ff;
+  --muted: #aebbd1;
+  --panel: #111a29;
+  --edge: #364460;
+  --accent: #e8bc69;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: var(--text);
+  background: #0a111d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.legal-frame { max-width: 56rem; margin: auto; padding: 1.15rem; }
+.legal-head { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.legal-head a { color: var(--text); text-decoration: none; font-weight: 700; }
+.legal-nav { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
+.legal-nav a, .legal-nav button, .legal-form button {
+  border: 1px solid var(--edge); border-radius: .6rem; background: #18243a;
+  color: var(--text); padding: .55rem .8rem; font: inherit;
+}
+.legal-nav a { text-decoration: none; }
+.legal-nav [aria-current=page], .legal-nav [aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+h1 { font-size: clamp(1.75rem, 5vw, 2.65rem); line-height: 1.2; margin-bottom: .5rem; }
+h2 { font-size: 1.18rem; margin: 0 0 .55rem; }
+p, ul { margin: .4rem 0 .8rem; }
+ul { padding-inline-start: 1.2rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
+.legal-card { margin: .8rem 0; padding: 1rem 1.15rem; border-radius: .75rem; border: 1px solid var(--edge); background: var(--panel); }
+.legal-card p:last-child { margin-bottom: 0; }
+.legal-card.important { border-color: #93434c; }
+.legal-lead, .legal-footer { color: var(--muted); }
+.legal-form { display: grid; gap: .85rem; }
+.legal-form [hidden] { display: none; }
+.legal-form label { display: grid; gap: .4rem; }
+.legal-form input:not([type=checkbox]) {
+  width: 100%; background: #0a1320; color: var(--text); border: 1px solid var(--edge);
+  border-radius: .45rem; padding: .55rem .7rem; font: inherit;
+}
+.legal-form label.check { display: flex; align-items: baseline; }
+.legal-form .destructive { border-color: #c45f67; background: #723439; }
+.legal-form button:disabled { opacity: .62; }
+.legal-footer { margin-top: 1.2rem; border-top: 1px solid var(--edge); padding: .9rem 0; }
